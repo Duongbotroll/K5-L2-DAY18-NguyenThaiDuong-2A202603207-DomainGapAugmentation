@@ -1,0 +1,14 @@
+{
+  "real": 1,
+  "augment": {
+    "fliplr": 0.5
+  },
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10,
+  "note": "Từ thu2 thêm lật ngang 50% (augmentation đơn giản) để đo riêng tác động của fliplr.",
+  "synth": {
+    "count": 100
+  }
+}

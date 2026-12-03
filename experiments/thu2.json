@@ -1,0 +1,12 @@
+{
+  "real": 1,
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10,
+  "note": "Giảm còn 100 ảnh mô phỏng để ảnh thật chiếm tỉ lệ lớn hơn, so với thu1.",
+  "synth": {
+    "count": 100
+  }
+}

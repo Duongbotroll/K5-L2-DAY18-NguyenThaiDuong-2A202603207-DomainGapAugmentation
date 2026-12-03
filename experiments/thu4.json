@@ -1,0 +1,15 @@
+{
+  "real": 1,
+  "augment": {
+    "fliplr": 0.5,
+    "mosaic": 1.0
+  },
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10,
+  "note": "Từ thu3 thêm mosaic (augmentation nâng cao) để model gặp nhiều vật nhỏ và bối cảnh ghép.",
+  "synth": {
+    "count": 100
+  }
+}
