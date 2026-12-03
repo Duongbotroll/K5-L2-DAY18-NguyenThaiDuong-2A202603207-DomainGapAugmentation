@@ -1,7 +1,5 @@
 # Báo cáo Day 18
 
-Giữ đúng bốn mục dưới đây. Mỗi mục cần ít nhất 80 ký tự văn xuôi. Bảng, tiêu đề và dòng gợi ý không được tính. Thay các dấu `…` ở chỗ cần điền.
-
 Mã số: 2A202603207
 Link fork GitHub: https://github.com/Duongbotroll/K5-L2-DAY18-NguyenThaiDuong-2A202603207-DomainGapAugmentation
 Nơi train và thiết bị: Google Colab, GPU Tesla T4 (mọi lượt train trong bảng kết quả)
@@ -12,9 +10,8 @@ Nơi train và thiết bị: Google Colab, GPU Tesla T4 (mọi lượt train tro
 
 Theo lệnh `labels`, tập `test_real` (24 ảnh) sau khi rà còn 108 car và 23 person: giữ nguyên 131 box, chỉnh 0, thêm 0, xóa 12. Tập `real_train` (30 ảnh) còn 137 car và 14 person: giữ nguyên 146, chỉnh 1, thêm 4, xóa 30.
 
-Lỗi gặp nhiều nhất của nhãn gán sẵn là box `car` đặt lên nắp capo của chính xe gắn camera ở đáy ảnh (ví dụ r019 và r030 ở tập test, r069 và phần lớn ảnh của tập train). Tôi xóa các box này ở cả hai tập vì đó không phải xe trong cảnh, và nhãn simulator cũng không gán xe gắn camera. Lỗi thứ hai là box `person` thừa: tôi xóa 9 box ở r011, r014, r018, r025, r027, r031, r033, r034 vì …(bạn viết lý do: người đi xe máy/xe đạp? cột? …).
-
-Trường hợp khó: …(bạn viết 1–2 câu: tên ảnh, vật gì, vì sao khó, bạn quyết định thế nào. Ví dụ r053: xe tải/RV bị bụi cây che, gán hay không, box ra sao).
+Lỗi gặp nhiều nhất của nhãn gán sẵn là box `car` đặt lên nắp capo của chính xe gắn camera ở đáy ảnh (ví dụ r019 và r030 ở tập test, r069 và phần lớn ảnh của tập train). Tôi xóa các box này ở cả hai tập vì đó không phải xe trong cảnh, và nhãn simulator cũng không gán xe gắn camera. Lỗi thứ hai là box `person` thừa: tôi xóa 9 box ở r011, r014, r018, r025, r027, r031, r033, r034 vì đấy là người đi xe chứ không phải là người riêng biệt
+Trường hợp khó: người đứng ở cạnh cái cây và bị trùng với cây nên khó phát hiện
 
 Một số vật rất nhỏ ở xa (r011, r018, r034, r057, r060, r065) có diện tích dưới 144 px² nên lab tự bỏ qua khi xuất nhãn.
 
@@ -31,9 +28,9 @@ Domain gap (điểm AP50): 62.7
 
 Model chỉ học ảnh mô phỏng đạt 95.5 AP50 trên ảnh mô phỏng nhưng chỉ còn 32.8 trên ảnh thật, thấp hơn `real_only` 13.4 điểm dù được train trên 448 ảnh so với 30 ảnh. Recall trên ảnh thật chỉ 26.0% trong khi precision 81.0%, tức model ít báo sai nhưng bỏ sót rất nhiều.
 
-Trong `results/synth_only_misses.jpg`, ở ảnh …(r028 / r020 / r015) model bỏ sót …(bạn tả: vật gì, nhỏ/xa hay to/gần, bị che…). Theo tôi nguyên nhân là …(bạn viết).
+Trong `results/synth_only_misses.jpg`, ở ảnh r028  model bỏ sót mấy cái xe ở bãi gửi xe. Theo tôi nguyên nhân là vì mấy cái xe đó bị khuất tầm nhìn.
 
-Khác biệt giữa ảnh thật và ảnh mô phỏng: …(bạn viết 1 câu, so `synth_only_batch.jpg` với ảnh thật: màu, ánh sáng, độ chi tiết của xe/người, thời tiết đêm/mưa trong CARLA…).
+Khác biệt giữa ảnh thật và ảnh mô phỏng:ảnh thật thì sẽ khó phán đoán hơn, độ chi tiết hơn ảnh mô phỏng, ảnh mô phỏng có ánh sáng dễ nhìn hơn.
 
 ## 3. Quá trình thử nghiệm
 
@@ -41,15 +38,15 @@ Khác biệt giữa ảnh thật và ảnh mô phỏng: …(bạn viết 1 câu,
 
 Mọi lượt dùng 30 ảnh thật đã rà, 400 iterations, imgsz 480, freeze 10, seed 0. Mỗi lượt chỉ đổi một yếu tố so với lượt trước.
 
-**thu1** (30 thật + 200 synth, không augmentation). Giả thuyết: thêm ảnh mô phỏng giúp model thấy nhiều xe và người hơn nên AP50 thật tăng. Kết quả: AP50 thật 55.2 (car 67.3, person 43.2), cao hơn `real_only` (46.2) 9.0 điểm. Quyết định: …(bạn viết: thử giảm synth để xem số lượng nào tốt hơn)
+**thu1** (30 thật + 200 synth, không augmentation). Giả thuyết: thêm ảnh mô phỏng giúp model thấy nhiều xe và người hơn nên AP50 thật tăng. Kết quả: AP50 thật 55.2 (car 67.3, person 43.2), cao hơn `real_only` (46.2) 9.0 điểm. Quyết định: giảm synth để xem số lượng nào tốt hơn
 
-**thu2** (giảm synth còn 100). Giả thuyết: ít synth hơn thì ảnh thật chiếm tỉ lệ lớn hơn, model bớt bị kéo về domain mô phỏng. Kết quả: AP50 thật 52.9 (car 63.3, person 42.5), thấp hơn thu1 2.3 điểm nhưng vẫn hơn `real_only` 6.7 điểm. Quyết định: …(bạn viết)
+**thu2** (giảm synth còn 100). Giả thuyết: ít synth hơn thì ảnh thật chiếm tỉ lệ lớn hơn, model bớt bị kéo về domain mô phỏng. Kết quả: AP50 thật 52.9 (car 63.3, person 42.5), thấp hơn thu1 2.3 điểm nhưng vẫn hơn `real_only` 6.7 điểm. Quyết định: giảm synth để xem số lượng nào tốt hơn
 
-**thu3** (thu2 + `fliplr: 0.5`, augmentation đơn giản). Giả thuyết: lật ngang giúp model không phụ thuộc vào hướng của xe và lề đường. Kết quả: AP50 thật 53.3, tăng 0.4 so với thu2 (car tăng 3.3 lên 66.6, person giảm 2.5 xuống 40.0). Trong `results/thu3_batch.jpg` …(bạn nhận xét: ảnh lật có đúng không, box còn khớp vật không).
+**thu3** (thu2 + `fliplr: 0.5`, augmentation đơn giản). Giả thuyết: lật ngang giúp model không phụ thuộc vào hướng của xe và lề đường. Kết quả: AP50 thật 53.3, tăng 0.4 so với thu2 (car tăng 3.3 lên 66.6, person giảm 2.5 xuống 40.0). Trong `results/thu3_batch.jpg` ảnh lật có đúng, box có khớp vật.
 
-**thu4** (thu3 + `mosaic: 1.0`, augmentation nâng cao). Giả thuyết: mosaic ghép 4 ảnh tạo nhiều vật nhỏ và bối cảnh trộn thật/mô phỏng, giúp phát hiện xe ở xa. Kết quả: AP50 thật 52.2, giảm 1.1 so với thu3, chủ yếu do person giảm 2.7 (40.0 xuống 37.3), car gần như giữ nguyên (67.1). Trong `results/thu4_batch.jpg` …(bạn nhận xét: vật có bị cắt mất ở mép ghép không, box có còn đúng không). Lượt này có 24 epoch nên 5 epoch cuối Ultralytics tắt mosaic (`close_mosaic`). Quyết định: …(bạn viết: bỏ mosaic, quay lại cấu hình thu3 để thử lọc synth)
+**thu4** (thu3 + `mosaic: 1.0`, augmentation nâng cao). Giả thuyết: mosaic ghép 4 ảnh tạo nhiều vật nhỏ và bối cảnh trộn thật/mô phỏng, giúp phát hiện xe ở xa. Kết quả: AP50 thật 52.2, giảm 1.1 so với thu3, chủ yếu do person giảm 2.7 (40.0 xuống 37.3), car gần như giữ nguyên (67.1). Trong `results/thu4_batch.jpg` vật có bị cắt mất ở mép ghép, box có còn. Lượt này có 24 epoch nên 5 epoch cuối Ultralytics tắt mosaic (`close_mosaic`). Quyết định: bỏ mosaic, quay lại cấu hình thu3 để thử lọc synth
 
-**thu5** (thu3 nhưng chỉ lấy synth ban ngày, không mưa: `night: 0, rain: 0`, 100 trong 112 ảnh thỏa điều kiện). Giả thuyết: ảnh thật trong lab đều ban ngày, khô ráo, nên lọc bỏ ảnh đêm/mưa của CARLA sẽ giảm domain gap. Kết quả: AP50 thật 54.7, tăng 1.4 so với thu3, chủ yếu nhờ car tăng 3.3 (lên 69.9), recall cao nhất trong các lượt (55.7%). …(bạn viết 1 câu nhận xét / quyết định)
+**thu5** (thu3 nhưng chỉ lấy synth ban ngày, không mưa: `night: 0, rain: 0`, 100 trong 112 ảnh thỏa điều kiện). Giả thuyết: ảnh thật trong lab đều ban ngày, khô ráo, nên lọc bỏ ảnh đêm/mưa của CARLA sẽ giảm domain gap. Kết quả: AP50 thật 54.7, tăng 1.4 so với thu3, chủ yếu nhờ car tăng 3.3 (lên 69.9), recall cao nhất trong các lượt (55.7%). 
 
 ## 4. Kết quả và kết luận
 
