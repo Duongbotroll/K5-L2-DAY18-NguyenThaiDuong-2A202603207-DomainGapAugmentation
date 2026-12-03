@@ -64,6 +64,6 @@ Mọi lượt dùng 30 ảnh thật đã rà, 400 iterations, imgsz 480, freeze 
 
 Cấu hình đã chọn: **thu1** (30 ảnh thật + 200 ảnh synth, không augmentation), AP50 thật 55.2, cao hơn `real_only` 9.0 điểm (car +4.3, person +13.7).
 
-Kết luận: …(bạn viết 1–2 câu: trộn synth có giúp không, số lượng nào tốt hơn, augmentation nào có ích).
+Kết luận: Trộn ảnh mô phỏng với 30 ảnh thật giúp tăng AP50 trên ảnh thật ở mọi lượt (cao hơn real_only từ 6.0 đến 9.0 điểm), trong đó dùng 200 ảnh synth (thu1) cho kết quả tốt nhất. Lật ngang và lọc ảnh synth ban ngày, không mưa giúp tăng nhẹ, còn mosaic lại làm giảm AP50, chủ yếu ở lớp perso
 
 Giới hạn của bằng chứng: tôi dùng cùng 24 ảnh thật (131 box, chỉ 23 person) để so và chọn cấu hình, nên chênh lệch vài điểm AP50 có thể chỉ do cách lấy mẫu hoặc độ ngẫu nhiên khi train, và việc chọn cấu hình tốt nhất trên chính tập này làm kết quả bị lạc quan. Mỗi cấu hình chỉ chạy một seed. Bằng chứng rõ nhất về độ nhiễu: cùng cấu hình `real_only`, lần chạy đầu trên CPU được 51.0 AP50 còn lần chạy lại trên GPU được 46.2, tức chỉ đổi thiết bị đã lệch 4.8 điểm, lớn hơn chênh lệch giữa thu1, thu5, thu3, thu2 và thu4 với nhau. Vì vậy thứ tự giữa các lượt trộn synth chưa chắc chắn; điều chắc chắn hơn là mọi lượt trộn synth đều cao hơn `real_only` từ 6.0 đến 9.0 điểm.
